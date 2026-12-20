@@ -1,0 +1,18 @@
+SWYNEX TASK 01 — LOCAL DATA/LOGIC VALIDATION LOG
+These checks validate the documented Boolean rule and input checks only.
+They are not HDL simulation or hardware timing evidence.
+
+T01 | INPUT={'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': '1'}
+EXPECTED=ACCEPTED; output=1
+OBSERVED=ACCEPTED; computed output=1
+RESULT=PASS
+
+T02 | INPUT={'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': ''}
+EXPECTED=REJECTED; missing input_b
+OBSERVED=REJECTED; Missing required field(s): input_b
+RESULT=PASS
+
+T03 | INPUT={'reset': '0', 'enable': '1', 'input_a': '2', 'input_b': '1'}
+EXPECTED=REJECTED; input_a is not binary
+OBSERVED=REJECTED; Non-binary value in: input_a
+RESULT=PASS

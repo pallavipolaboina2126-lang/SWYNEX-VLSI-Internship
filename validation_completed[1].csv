@@ -1,0 +1,4 @@
+test_id,test_case,synthetic_input,expected,observed,pass_fail,evidence
+T01,Normal case,"{'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': '1'}",ACCEPTED; output=1,ACCEPTED; computed output=1,PASS,Executed local validation check; evidence in validation_log.txt (T01)
+T02,Missing input case,"{'reset': '0', 'enable': '1', 'input_a': '1', 'input_b': ''}",REJECTED; missing input_b,REJECTED; Missing required field(s): input_b,PASS,Executed local validation check; evidence in validation_log.txt (T02)
+T03,Constraint violation case,"{'reset': '0', 'enable': '1', 'input_a': '2', 'input_b': '1'}",REJECTED; input_a is not binary,REJECTED; Non-binary value in: input_a,PASS,Executed local validation check; evidence in validation_log.txt (T03)
